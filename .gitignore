@@ -1,0 +1,12 @@
+# Downloaded data, at the root only
+/data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# draw.io temporary files
+*.bkp
+*.dtmp
