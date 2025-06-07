@@ -1,0 +1,97 @@
+<mxfile host="65bd71144e">
+    <diagram id="data-flow" name="Data flow">
+        <mxGraphModel dx="680" dy="1412" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="e1" edge="1" parent="1" source="source" style="endArrow=classic;html=1;" target="download">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="download" style="endArrow=classic;html=1;" target="freeze">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="freeze" style="endArrow=classic;html=1;" target="clean">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="clean" style="endArrow=classic;html=1;" target="split">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="split" style="endArrow=classic;html=1;exitX=0.219;exitY=1;exitDx=0;exitDy=0;" target="train">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="split" style="endArrow=classic;html=1;" target="valid">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="split" style="endArrow=classic;html=1;exitX=0.781;exitY=1;exitDx=0;exitDy=0;" target="test">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="train" style="endArrow=classic;html=1;entryX=0.156;entryY=0;entryDx=0;entryDy=0;" target="allow">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="valid" style="endArrow=classic;html=1;" target="allow">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="test" style="endArrow=classic;html=1;entryX=0.844;entryY=0;entryDx=0;entryDy=0;" target="allow">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="allow" style="endArrow=classic;html=1;" target="prep">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="prep" style="endArrow=classic;html=1;" target="models">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e13" edge="1" parent="1" source="models" style="endArrow=classic;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="eval">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14" edge="1" parent="1" source="models" style="endArrow=classic;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="export">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e15" edge="1" parent="1" source="export" style="endArrow=classic;html=1;" target="demo">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="source" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fontSize=14;" value="data.gouv.fr: decp.parquet" vertex="1">
+                    <mxGeometry height="40" width="360" x="200" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="download" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Download to data/raw/" vertex="1">
+                    <mxGeometry height="40" width="360" x="200" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="freeze" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Freeze (SQL): published by 31 May 2025,&lt;br&gt;modification_id = 0, one row per uid" vertex="1">
+                    <mxGeometry height="60" width="360" x="200" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="clean" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Clean (SQL, DuckDB)" vertex="1">
+                    <mxGeometry height="40" width="360" x="200" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="split" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Split by notification date" vertex="1">
+                    <mxGeometry height="40" width="640" x="60" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="train" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Training&lt;br&gt;2024" vertex="1">
+                    <mxGeometry height="60" width="200" x="100" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="valid" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Validation&lt;br&gt;Jan-Feb 2025" vertex="1">
+                    <mxGeometry height="60" width="120" x="320" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="test" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Test, opened once&lt;br&gt;Mar-Apr 2025" vertex="1">
+                    <mxGeometry height="60" width="200" x="480" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="allow" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Column allow list" vertex="1">
+                    <mxGeometry height="50" width="640" x="50" y="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="prep" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Preprocessing and TF-IDF, fitted on training only" vertex="1">
+                    <mxGeometry height="40" width="360" x="200" y="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="models" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Models written by hand (NumPy, scipy.sparse)" vertex="1">
+                    <mxGeometry height="40" width="360" x="200" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="eval" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Evaluation, logged in EXPERIMENTS.md" vertex="1">
+                    <mxGeometry height="60" width="200" x="90" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="export" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Export to web/model.json" vertex="1">
+                    <mxGeometry height="60" width="200" x="470" y="745" as="geometry"/>
+                </mxCell>
+                <mxCell id="demo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;" value="Static demo: score and words" vertex="1">
+                    <mxGeometry height="40" width="200" x="440" y="860" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
