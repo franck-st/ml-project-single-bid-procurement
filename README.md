@@ -17,7 +17,16 @@ There is also a map of public purchases (PCA and k-means).
 
 ## Status
 
-Framing done. No code and no results yet.
+Framing done. The code is just starting.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/).
+
+```
+uv sync
+uv run pytest
+```
 
 To read:
 
