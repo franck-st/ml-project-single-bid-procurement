@@ -7,7 +7,7 @@ import duckdb
 SQL_DIR = Path(__file__).parent / "sql"
 OUT = Path("data/processed")
 
-STEPS = ["freeze"]
+STEPS = ["freeze", "split"]
 
 
 def run():
@@ -17,8 +17,9 @@ def run():
         print("running", step)
         con.execute((SQL_DIR / f"{step}.sql").read_text(encoding="utf-8"))
 
-    n = con.execute("SELECT count(*) FROM 'data/processed/frozen.parquet'").fetchone()[0]
-    print(n, "contracts")
+    for name in ["frozen", "train", "valid", "test"]:
+        n = con.execute(f"SELECT count(*) FROM 'data/processed/{name}.parquet'").fetchone()[0]
+        print(f"{name}: {n} contracts")
 
 
 if __name__ == "__main__":
