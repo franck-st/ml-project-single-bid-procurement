@@ -14,7 +14,7 @@ REMOVED = {
 }
 
 TARGET = {
-    "sector": "codeCPV",
+    "sector": "cpv_division",
     "amount": "montant",
     "single_bid": "offresRecues",
 }
