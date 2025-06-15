@@ -55,7 +55,7 @@ def single_bid():
     y, yv = (offers == 1).astype(int), (offers_v == 1).astype(int)
 
     feats = Features().fit(train)
-    model = LogisticRegression(C=1.0, max_iter=300).fit(feats.transform(train), y)
+    model = LogisticRegression(C=1.0, max_iter=2000).fit(feats.transform(train), y)
     score = model.predict_proba(feats.transform(valid))[:, 1]
 
     print(f"single bid naive   AP {yv.mean():.3f}")
