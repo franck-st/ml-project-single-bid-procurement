@@ -18,3 +18,21 @@ Publication delay: median 22 days, 82 days at 75 %, 193 days at 90 % (first half
 That is long. March and April 2025 have about 15 000 contracts each, January had 20 000, so the test months
 are surely not complete. I keep the split anyway, but the test set is biased towards buyers who publish fast.
 It goes in the limits.
+
+
+## 02 - baselines (experiments/e02_baselines.py)
+
+Validation set, January and February 2025.
+
+| task | naive | scikit-learn |
+|---|---|---|
+| sector, accuracy | 0.372 | 0.776 |
+| sector, macro F1 | 0.012 | 0.534 |
+| amount, MAE on log10 | 0.546 | 0.440 |
+| single bid, average precision | 0.200 | 0.404 |
+
+- Amount: alpha = 3 by 5-fold cross validation on 30 000 contracts (0.429 +- 0.004, alpha 1 gives 0.432, so not a big difference).
+- Sector: the biggest division (45, construction) is 37 % of the contracts, that's why the naive accuracy is not so bad.
+- The logistic regression had not converged at 300 iterations, I put 2000. Same AP at 3 digits.
+
+My own models have to get close to the scikit-learn column.
