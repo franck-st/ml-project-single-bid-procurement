@@ -26,3 +26,10 @@ def test_gradient_with_finite_differences():
         assert np.isclose(num, gw[j], rtol=1e-4)
     num_b = (linear.loss(w, b + eps, X, y, 2.0) - linear.loss(w, b - eps, X, y, 2.0)) / (2 * eps)
     assert np.isclose(num_b, gb, rtol=1e-4)
+
+
+def test_gradient_descent_reaches_the_closed_form():
+    w, b = linear.ridge_closed_form(X, y, alpha=2.0)
+    model = linear.RidgeGD(alpha=2.0, n_iter=300).fit(X, y)
+    np.testing.assert_allclose(model.w, w, rtol=1e-3, atol=1e-4)
+    assert np.isclose(model.b, b, rtol=1e-3)
