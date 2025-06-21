@@ -28,3 +28,14 @@ def zipf_mle(freqs, lo=0.5, hi=3.0):
         else:
             hi = b
     return (lo + hi) / 2
+
+
+def bootstrap(metric, y, pred, n=200, seed=0):
+    """95% interval by bootstrap"""
+    rng = np.random.default_rng(seed)
+    y, pred = np.asarray(y), np.asarray(pred)
+    values = []
+    for _ in range(n):
+        i = rng.integers(0, len(y), len(y))
+        values.append(metric(y[i], pred[i]))
+    return np.quantile(values, [0.025, 0.975])
