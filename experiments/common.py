@@ -4,6 +4,7 @@ import numpy as np
 from scipy import sparse
 
 from single_bid.data.load import load
+from single_bid.ml.features import cross, polynomial
 from single_bid.ml.preprocessing import OneHot, Scaler
 from single_bid.ml.tfidf import TfIdf
 
@@ -33,11 +34,14 @@ def get(split, task):
 class Features:
     """tfidf + the other columns"""
 
-    def __init__(self, only_text=False, max_words=20000):
+    def __init__(self, only_text=False, max_words=20000, degree=1, crosses=()):
         self.only_text = only_text
+        self.degree = degree
+        self.crosses = crosses
         self.tfidf = TfIdf(max_words=max_words)
 
     def fit(self, data):
+        data = self.add_crosses(data)
         self.tfidf.fit(data["objet"])
         self.categorical = {}
         self.numeric = {}
@@ -49,10 +53,18 @@ class Features:
                     self.categorical[name] = OneHot().fit(col)
         return self
 
+    def add_crosses(self, data):
+        data = dict(data)
+        for a, b in self.crosses:
+            data[a + "_x_" + b] = cross(data[a], data[b])
+        return data
+
     def transform(self, data):
+        data = self.add_crosses(data)
         blocks = [self.tfidf.transform(data["objet"])]
         for name, encoder in self.categorical.items():
             blocks.append(encoder.transform(data[name]))
         for name, scaler in self.numeric.items():
-            blocks.append(sparse.csr_matrix(scaler.transform(data[name])).T)
+            z = scaler.transform(data[name])
+            blocks.append(sparse.csr_matrix(polynomial(z, self.degree)))
         return sparse.hstack(blocks, format="csr")

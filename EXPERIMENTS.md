@@ -36,3 +36,23 @@ Validation set, January and February 2025.
 - The logistic regression had not converged at 300 iterations, I put 2000. Same AP at 3 digits.
 
 My own models have to get close to the scikit-learn column.
+
+
+## 03 - amount (experiments/e03_amount.py)
+
+Ridge with alpha = 3, trained by my own gradient descent (Nesterov momentum, step = 1 / largest eigenvalue).
+20 226 features: TF-IDF of the subject (20 000 words), one-hot categories, duration and population.
+
+- 100 steps: MAE 0.453, 300 steps: 0.441, 1000 steps: 0.439. scikit-learn gives 0.440, so it's the same.
+- Feature maps, 600 steps, with 95 % bootstrap intervals:
+
+| features | MAE | interval |
+|---|---|---|
+| none | 0.4385 | 0.4343 - 0.4423 |
+| polynomial degree 3 | 0.4386 | 0.4343 - 0.4425 |
+| division x procedure | 0.4374 | 0.4333 - 0.4412 |
+| both | 0.4372 | 0.4329 - 0.4411 |
+
+The intervals overlap, so the feature maps do not really change anything.
+I first got 0.444 with the polynomial: some durations are 110 standard deviations away, cubed it was huge
+and the gradient descent was very slow (largest eigenvalue 42 instead of 10). Clipping at 3 fixed it.
