@@ -17,7 +17,15 @@ There is also a map of public purchases (PCA and k-means).
 
 ## Status
 
-Framing done. The code is just starting.
+Data pipeline, evaluation protocol and amount model done. Results on the validation set (January and February 2025):
+
+| task | naive | scikit-learn | my code |
+|---|---|---|---|
+| sector, accuracy | 0.372 | 0.776 | |
+| amount, MAE on log10 | 0.546 | 0.440 | 0.437 |
+| single bid, average precision | 0.200 | 0.404 | |
+
+The test set is kept for the very end.
 
 ## Run it
 
@@ -25,7 +33,10 @@ You need [uv](https://docs.astral.sh/uv/).
 
 ```
 uv sync
+uv run python -m single_bid.data.download   # about 280 MB
+uv run python -m single_bid.data.prepare
 uv run pytest
+uv run python experiments/e02_baselines.py
 ```
 
 To read:

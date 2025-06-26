@@ -34,7 +34,9 @@ The split follows the notification date:
 - validation: January and February 2025;
 - test: March and April 2025, opened only once.
 
-I leave May 2025 out, because its publications are surely incomplete. When I get to the data, I will measure the publication delay and confirm this split, or not.
+I leave May 2025 out, because its publications are surely incomplete.
+
+I measured the publication delay afterwards: 22 days in median but 193 days for the slowest tenth, as seen at the end of May 2025. So March and April are not complete either. I keep the split and it goes in the limits.
 
 ## Leakage rules
 
