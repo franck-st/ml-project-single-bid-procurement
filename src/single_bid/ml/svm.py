@@ -2,7 +2,7 @@ import numpy as np
 
 
 class LinearSVM:
-    def __init__(self, lr=1.0, alpha=1e-6, epochs=10, batch=256, seed=0):
+    def __init__(self, lr=5.0, alpha=1e-6, epochs=10, batch=256, seed=0):
         self.lr = lr
         self.alpha = alpha
         self.epochs = epochs

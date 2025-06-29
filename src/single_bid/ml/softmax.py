@@ -21,7 +21,7 @@ def loss_and_gradient(W, b, X, y, alpha):
 
 
 class Softmax:
-    def __init__(self, lr=10.0, alpha=1e-6, epochs=10, batch=256, seed=0):
+    def __init__(self, lr=50.0, alpha=1e-6, epochs=10, batch=256, seed=0):
         self.lr = lr
         self.alpha = alpha
         self.epochs = epochs
