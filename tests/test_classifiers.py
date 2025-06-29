@@ -4,6 +4,7 @@ from scipy import sparse
 from single_bid.ml import softmax
 from single_bid.ml.perceptron import Perceptron
 from single_bid.ml.softmax import Softmax
+from single_bid.ml.svm import LinearSVM
 
 # three groups of points, easy to separate
 rng = np.random.default_rng(0)
@@ -35,3 +36,8 @@ def test_softmax_gradient():
             up = softmax.loss_and_gradient(W + step, b, X[:20], y_id[:20], 0.1)[0]
             down = softmax.loss_and_gradient(W - step, b, X[:20], y_id[:20], 0.1)[0]
             assert np.isclose((up - down) / (2 * eps), g_W[i, j], rtol=1e-4)
+
+
+def test_svm():
+    model = LinearSVM(lr=0.1, epochs=20, batch=32).fit(X, y)
+    assert np.mean(model.predict(X) == y) > 0.97
