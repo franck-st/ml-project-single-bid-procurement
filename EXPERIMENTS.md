@@ -56,3 +56,21 @@ Ridge with alpha = 3, trained by my own gradient descent (Nesterov momentum, ste
 The intervals overlap, so the feature maps do not really change anything.
 I first got 0.444 with the polynomial: some durations are 110 standard deviations away, cubed it was huge
 and the gradient descent was very slow (largest eigenvalue 42 instead of 10). Clipping at 3 fixed it.
+
+
+## 04 - sector (experiments/e04_sector.py)
+
+Only the subject (TF-IDF, 20 000 words), 45 CPV divisions, 267 541 training contracts.
+
+| model | accuracy | 95 % interval | macro F1 |
+|---|---|---|---|
+| always 45 (construction) | 0.372 | | 0.012 |
+| scikit-learn (SGD, log loss) | 0.776 | | 0.534 |
+| averaged perceptron, 5 epochs | 0.769 | 0.765 - 0.772 | 0.534 |
+| my softmax | 0.776 | 0.772 - 0.780 | 0.535 |
+| my linear SVM | 0.766 | 0.762 - 0.769 | 0.491 |
+
+- Softmax and SVM started lower (0.754 and 0.733) because the steps were too small. With tf-idf the
+  gradient is tiny, a step of 50 for softmax and 5 for the SVM works (tried on 50 000 contracts).
+- The perceptron is the fastest (22 s, softmax 200 s).
+- The macro F1 is low compared to accuracy: the small divisions are badly predicted.

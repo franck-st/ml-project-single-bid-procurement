@@ -17,11 +17,11 @@ There is also a map of public purchases (PCA and k-means).
 
 ## Status
 
-Data pipeline, evaluation protocol and amount model done. Results on the validation set (January and February 2025):
+Data pipeline, evaluation protocol, amount and sector models done. Results on the validation set (January and February 2025):
 
 | task | naive | scikit-learn | my code |
 |---|---|---|---|
-| sector, accuracy | 0.372 | 0.776 | |
+| sector, accuracy | 0.372 | 0.776 | 0.776 |
 | amount, MAE on log10 | 0.546 | 0.440 | 0.437 |
 | single bid, average precision | 0.200 | 0.404 | |
 
@@ -37,6 +37,8 @@ uv run python -m single_bid.data.download   # about 280 MB
 uv run python -m single_bid.data.prepare
 uv run pytest
 uv run python experiments/e02_baselines.py
+uv run python experiments/e03_amount.py
+uv run python experiments/e04_sector.py     # a few minutes
 ```
 
 To read:
