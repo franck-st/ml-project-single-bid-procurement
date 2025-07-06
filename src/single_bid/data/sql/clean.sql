@@ -28,5 +28,7 @@ COPY (
         dateNotification
     FROM t
     WHERE length(trim(coalesce(objet, ''))) >= 5
+      -- some buyers hide the subject, there is nothing to learn from it
+      AND lower(trim(objet)) NOT IN ('donnée protégée', 'données protégées')
     ORDER BY uid
 ) TO 'data/processed/clean.parquet' (FORMAT parquet);

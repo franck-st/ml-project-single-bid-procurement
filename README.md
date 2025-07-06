@@ -17,15 +17,22 @@ There is also a map of public purchases (PCA and k-means).
 
 ## Status
 
-Data pipeline, evaluation protocol, amount and sector models done. Results on the validation set (January and February 2025):
+Data pipeline, evaluation protocol, amount and sector models and the map are done. Results on the validation set (January and February 2025):
 
 | task | naive | scikit-learn | my code |
 |---|---|---|---|
-| sector, accuracy | 0.372 | 0.776 | 0.776 |
+| sector, accuracy | 0.374 | 0.783 | 0.780 |
 | amount, MAE on log10 | 0.546 | 0.440 | 0.437 |
-| single bid, average precision | 0.200 | 0.404 | |
+| single bid, average precision | 0.202 | 0.406 | |
 
 The test set is kept for the very end.
+
+## The map
+
+![map of public purchases](docs/map.png)
+
+Contracts placed by PCA on the words of their subject (20 000 of them drawn). The numbers are the centers of the 20 k-means clusters.
+The two axes explain only about 2 % of the variance, so don't read too much in the distances.
 
 ## Run it
 
@@ -39,6 +46,7 @@ uv run pytest
 uv run python experiments/e02_baselines.py
 uv run python experiments/e03_amount.py
 uv run python experiments/e04_sector.py     # a few minutes
+uv run python experiments/e05_map.py
 ```
 
 To read:
