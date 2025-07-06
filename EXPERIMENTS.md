@@ -74,3 +74,40 @@ Only the subject (TF-IDF, 20 000 words), 45 CPV divisions, 267 541 training cont
   gradient is tiny, a step of 50 for softmax and 5 for the SVM works (tried on 50 000 contracts).
 - The perceptron is the fastest (22 s, softmax 200 s).
 - The macro F1 is low compared to accuracy: the small divisions are badly predicted.
+
+
+## After the fix: 01 to 04 run again
+
+Some buyers hide the subject and write "Donnée protégée" instead. There were about 2 500 of them in training,
+they are dropped now. Training goes from 268 920 to 266 368 contracts, validation from 34 670 to 34 237.
+The entries above keep their old numbers, here are the new ones:
+
+| | before | now |
+|---|---|---|
+| sector accuracy, naive | 0.372 | 0.374 |
+| sector accuracy, scikit-learn | 0.776 | 0.783 |
+| sector accuracy, perceptron | 0.769 | 0.778 |
+| sector accuracy, softmax | 0.776 | 0.780 |
+| sector accuracy, SVM | 0.766 | 0.776 |
+| amount MAE, scikit-learn | 0.440 | 0.440 |
+| amount MAE, my gradient descent (1000 steps) | 0.439 | 0.439 |
+| single bid AP, naive | 0.200 | 0.202 |
+| single bid AP, scikit-learn | 0.404 | 0.406 |
+
+- The sector scores go up a bit: nobody can guess a sector from "Donnée protégée".
+- Macro F1 is now 0.539 for scikit-learn, 0.543 perceptron, 0.536 softmax, 0.499 SVM.
+- My three sector models are within one point of scikit-learn in accuracy. The SVM is still behind in macro F1.
+- Feature maps on the amount: still no real difference.
+
+
+## 05 - map (experiments/e05_map.py)
+
+TF-IDF on 2 000 words only, 265 153 training contracts. PCA from the covariance matrix, then k-means with k = 20.
+
+- The first two components explain 1.3 % and 1.1 % of the variance. So the map (docs/map.png) is a very rough picture, two points close on it can be far apart in reality.
+- Purity 0.506: half of the contracts are in the main CPV division of their cluster.
+- Some clusters are easy to name: joinery (95 % in division 45), control missions (71), green spaces (77),
+  maintenance (50), architects and project management (71).
+- One cluster holds 84 994 contracts, a third of the total, with words like amenagement, realisation, marche.
+  k-means puts there everything it can't tell apart.
+- kNN (k = 5, 50 000 examples, tested on 5 000 validation contracts): 0.638. Far from softmax (0.780), but it has less words and fewer examples.
