@@ -17,14 +17,19 @@ One contract can take several rows: one per supplier, and more at each modificat
 
 The columns the models are allowed to see are listed in the [project brief](project-brief.md).
 
-## What I have to check first
+## Cleaning rules
 
-I have not measured anything yet. I will start with:
+- subject shorter than 5 characters, or hidden ("Donnée protégée"): the row is dropped;
+- amount under 1,000 euros or over 100 million: left empty;
+- duration outside 1 to 120 months, bid count outside 1 to 100: left empty;
+- CPV division that does not exist: no sector.
 
-- how many contracts have no bid count;
-- amounts too small or too large to be true;
-- the delay between notification and publication;
-- allowed columns that are often empty.
+## What I found in the 2024 contracts
+
+- 17.7 % have no bid count.
+- 3.8 % have no usable amount.
+- Publication takes time: median 22 days, but 193 days for the slowest tenth (first half of 2024).
+- The population of the buyer is empty for 65.5 % of them.
 
 
 ## Personal data
