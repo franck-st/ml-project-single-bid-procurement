@@ -14,7 +14,8 @@ def test_cleaning_rules(tmp_path, monkeypatch):
         COPY (SELECT * FROM (VALUES
             ('a', 'Travaux de voirie', '45233000-9', 'Appel d’offres ouvert', 12, 50000.0, 3),
             ('b', 'Achat de papier', 'abc', 'Procédure adaptée', 999, 1.0, 0),
-            ('c', '  ', '30197630-1', NULL, 6, 2000.0, 1)
+            ('c', '  ', '30197630-1', NULL, 6, 2000.0, 1),
+            ('d', 'Donnée protégée', '45233000-9', NULL, 6, 2000.0, 1)
         ) AS v(uid, objet, codeCPV, procedure, dureeMois, montant, offresRecues),
         (SELECT NULL AS type, NULL AS nature, NULL AS formePrix, NULL AS typesPrix,
                 NULL AS techniques, NULL AS acheteur_categorie,
