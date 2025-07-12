@@ -2,9 +2,10 @@
 
 import numpy as np
 
-from common import CountFeatures, get
+from common import CountFeatures, Features, get
 from single_bid.ml import metrics, stats
 from single_bid.ml.naive_bayes import NaiveBayes
+from single_bid.ml.softmax import Softmax
 from single_bid.ml.tree import DecisionTree
 
 
@@ -16,7 +17,7 @@ def load_data():
 
 def report(name, yv, score, unseen):
     low, high = stats.bootstrap(metrics.average_precision, yv, score, n=100)
-    print(f"{name:18s} AP {metrics.average_precision(yv, score):.3f} [{low:.3f}, {high:.3f}]"
+    print(f"{name:20s} AP {metrics.average_precision(yv, score):.3f} [{low:.3f}, {high:.3f}]"
           f"   new subjects only: {metrics.average_precision(yv[unseen], score[unseen]):.3f}")
 
 
@@ -38,16 +39,21 @@ if __name__ == "__main__":
         score = DecisionTree(max_depth=depth).fit(T, y).predict_proba(Tv)
         report(f"tree depth={depth}", yv, score, unseen)
 
-    nb = NaiveBayes(alpha=1.0).fit(X, y)
-    score = nb.predict_proba(Xv)[:, 1]
+    # logistic regression is just my softmax with two classes, on the same features as scikit-learn
+    full = Features().fit(train)
+    X, Xv = full.transform(train), full.transform(valid)
+    logreg = Softmax(lr=2.0, epochs=30).fit(X, y)
+    score = logreg.predict_proba(Xv)[:, 1]
+    report("logistic regression", yv, score, unseen)
+
     t = metrics.best_threshold(yv, score)
     pred = score >= t
-    print(f"\nthreshold with the best F1 (bayes): {t:.2f}"
+    print(f"\nthreshold with the best F1: {t:.2f}"
           f"  precision {yv[pred].mean():.3f}  recall {pred[yv == 1].mean():.3f}")
 
-    words = np.array(sorted(feats.tfidf.vocab, key=feats.tfidf.vocab.get))
-    weight = (nb.log_p[1] - nb.log_p[0])[: len(words)]
-    often = np.asarray(X[:, : len(words)].sum(axis=0)).ravel() > 200
+    words = np.array(sorted(full.tfidf.vocab, key=full.tfidf.vocab.get))
+    weight = (logreg.W[:, 1] - logreg.W[:, 0])[: len(words)]  # the text columns come first
+    often = np.asarray(full.tfidf.counts(train["objet"]).sum(axis=0)).ravel() > 200
     order = np.argsort(np.where(often, weight, -np.inf))[::-1]
     print("words towards a single bid:", ", ".join(words[order[:10]]))
     order = np.argsort(np.where(often, weight, np.inf))
