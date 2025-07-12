@@ -34,6 +34,13 @@ def precision_recall(y, score):
     return precision, recall, score[last]
 
 
+def best_threshold(y, score):
+    """threshold with the best f1"""
+    precision, recall, thresholds = precision_recall(y, score)
+    f1 = 2 * precision * recall / np.maximum(precision + recall, 1e-12)
+    return thresholds[np.argmax(f1)]
+
+
 def average_precision(y, score):
     """area under precision-recall"""
     precision, recall, _ = precision_recall(y, score)
