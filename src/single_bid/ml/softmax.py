@@ -49,5 +49,8 @@ class Softmax:
             self.history.append(np.mean(losses))
         return self
 
+    def predict_proba(self, X):
+        return softmax(np.asarray(X @ self.W) + self.b)
+
     def predict(self, X):
         return self.classes[np.argmax(X @ self.W + self.b, axis=1)]

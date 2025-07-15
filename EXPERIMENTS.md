@@ -111,3 +111,26 @@ TF-IDF on 2 000 words only, 265 153 training contracts. PCA from the covariance 
 - One cluster holds 84 994 contracts, a third of the total, with words like amenagement, realisation, marche.
   k-means puts there everything it can't tell apart.
 - kNN (k = 5, 50 000 examples, tested on 5 000 validation contracts): 0.638. Far from softmax (0.780), but it has less words and fewer examples.
+
+
+## 06 - single bid (experiments/e06_single_bid.py)
+
+All the allowed columns (no amount), awards without advertising removed: 205 884 training contracts, 27 835 in validation.
+
+| model | average precision | 95 % interval |
+|---|---|---|
+| same score for everyone | 0.202 | |
+| scikit-learn, logistic regression | 0.406 | |
+| naive Bayes, alpha = 0.1 | 0.354 | 0.344 - 0.367 |
+| decision tree, depth 8, no text | 0.322 | 0.311 - 0.334 |
+| logistic regression with my softmax | 0.408 | 0.394 - 0.418 |
+
+- Naive Bayes is clearly behind. I guess the independence assumption hurts: procedure, price form and techniques are very linked.
+- The tree does not see the subject and still reaches 0.32, so the other columns already tell something.
+- Softmax with 2 classes is a logistic regression. Here the step is 2 and not 50 like for the sector, because the one-hot columns make the vectors much longer.
+- 95 % of the validation subjects never appear word for word in training, and the AP on those is 0.401. So it is not only renewed contracts being memorised.
+- Best F1 threshold: 0.21, precision 0.33, recall 0.61. Two alerts out of three are wrong, the signal is weak.
+- Words that push towards a single bid: reserve, solutions, marque, deneigement, subsequent. Towards competition: construction, statutaires,
+  desamiantage, extincteurs. "reserve" is probably the reserved lots, "marque" a brand written in the subject.
+
+I keep the logistic regression for the demo and the test.
