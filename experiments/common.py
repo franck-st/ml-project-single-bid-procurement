@@ -31,6 +31,32 @@ def get(split, task):
     return clean_columns(data), np.asarray(np.ma.filled(y))
 
 
+class CountFeatures:
+    """word counts and one-hot, for bayes and the tree"""
+
+    def fit(self, data):
+        data = dict(data)
+        self.edges = {n: np.nanquantile(data[n], [0.25, 0.5, 0.75]) for n in NUMERIC}
+        data = self.cut_numbers(data)
+        self.tfidf = TfIdf().fit(data["objet"])
+        self.onehot = {n: OneHot().fit(col) for n, col in data.items() if n != "objet"}
+        return self
+
+    def cut_numbers(self, data):
+        data = dict(data)
+        for name, edges in self.edges.items():
+            groups = np.searchsorted(edges, data[name]).astype(str)
+            data[name] = np.where(np.isnan(data[name]), "?", groups)
+        return data
+
+    def table(self, data):
+        data = self.cut_numbers(data)
+        return sparse.hstack([enc.transform(data[n]) for n, enc in self.onehot.items()], format="csr")
+
+    def transform(self, data):
+        return sparse.hstack([self.tfidf.counts(data["objet"]), self.table(data)], format="csr")
+
+
 class Features:
     """tfidf + the other columns"""
 
