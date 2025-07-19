@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single bid risk</title>
+<meta name="description" content="Estimate the chance that a French public contract gets only one bid.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Will this contract get only one bid?</h1>
+<p>A logistic regression trained on French public contracts of 2024. Write the subject in French
+and fill what you know. It is a rough estimate, it proves nothing about a given contract.</p>
+
+<form id="form">
+  <label>Subject
+    <textarea name="subject" rows="3" required>Maintenance des ascenseurs des bâtiments communaux</textarea>
+  </label>
+  <label>Sector (first two digits of the CPV code) <select name="division"></select></label>
+  <label>Procedure <select name="procedure"></select></label>
+  <label>Type <select name="type"></select></label>
+  <label>Nature <select name="nature"></select></label>
+  <label>Price form <select name="formePrix"></select></label>
+  <label>Price type <select name="typesPrix"></select></label>
+  <label>Technique <select name="techniques"></select></label>
+  <label>Buyer category <select name="acheteur_categorie"></select></label>
+  <label>Department number <input name="acheteur_departement_code" maxlength="3"></label>
+  <label>Duration in months <input name="dureeMois" type="number" min="1" max="120"></label>
+  <label>Town population, if the buyer is a town <input name="acheteur_population" type="number" min="1"></label>
+  <button>Estimate</button>
+</form>
+
+<section id="result" hidden>
+  <h2>Estimate</h2>
+  <p id="probability"></p>
+  <p id="alert"></p>
+  <p>Words of the subject that weigh (+ pushes towards a single bid):</p>
+  <ul id="words"></ul>
+</section>
+
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
