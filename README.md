@@ -17,17 +17,27 @@ There is also a map of public purchases (PCA and k-means).
 
 ## Status
 
-Data pipeline, evaluation protocol, the three models and the map are done. Results on the validation set (January and February 2025):
+Data pipeline, evaluation protocol, the three models, the map and the demo are done. Results on the validation set (January and February 2025):
 
 | task | naive | scikit-learn | my code |
 |---|---|---|---|
-| sector, accuracy | 0.374 | 0.783 | 0.780 |
+| sector, accuracy | 0.374 | 0.784 | 0.780 |
 | amount, MAE on log10 | 0.546 | 0.440 | 0.437 |
-| single bid, average precision | 0.202 | 0.406 | 0.408 |
+| single bid, average precision | 0.202 | 0.405 | 0.405 |
 
 The test set is kept for the very end.
 
 The single-bid score is weak: at the best threshold, only one alert out of three is right.
+
+## Demo
+
+A small page estimates the risk for a contract you type, and shows the words that weigh. On your machine:
+
+```
+uv run python -m http.server -d web
+```
+
+then open http://localhost:8000.
 
 ## The map
 
@@ -50,6 +60,7 @@ uv run python experiments/e03_amount.py
 uv run python experiments/e04_sector.py     # a few minutes
 uv run python experiments/e05_map.py
 uv run python experiments/e06_single_bid.py
+uv run python experiments/e07_export_demo.py   # writes web/model.json
 ```
 
 To read:

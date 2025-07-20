@@ -22,7 +22,8 @@ The columns the models are allowed to see are listed in the [project brief](proj
 - subject shorter than 5 characters, or hidden ("Donnée protégée"): the row is dropped;
 - amount under 1,000 euros or over 100 million: left empty;
 - duration outside 1 to 120 months, bid count outside 1 to 100: left empty;
-- CPV division that does not exist: no sector.
+- CPV division that does not exist: the code is left empty;
+- price type and technique written in several ways: put in the same form.
 
 ## What I found in the 2024 contracts
 

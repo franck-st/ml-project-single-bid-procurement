@@ -134,3 +134,23 @@ All the allowed columns (no amount), awards without advertising removed: 205 884
   desamiantage, extincteurs. "reserve" is probably the reserved lots, "marque" a brand written in the subject.
 
 I keep the logistic regression for the demo and the test.
+
+
+## 07 - demo (experiments/e07_export_demo.py)
+
+While building the form of the demo I saw two things in the lists: the same price type written in several ways
+("Définitif Actualisable" and "Définitif actualisable"), and sectors like "00" that don't exist.
+Fixed in clean.sql (about 1 000 wrong CPV codes in training), then I ran 02, 03 and 06 again:
+
+| | before | now |
+|---|---|---|
+| amount MAE, scikit-learn | 0.440 | 0.440 |
+| amount MAE, my ridge with both feature maps | 0.4372 | 0.4373 |
+| single bid AP, scikit-learn | 0.406 | 0.405 |
+| single bid AP, naive Bayes | 0.354 | 0.354 |
+| single bid AP, tree depth 8 | 0.322 | 0.316 |
+| single bid AP, my logistic regression | 0.408 | 0.405 |
+
+- The tree loses a bit, the others hardly move. Best threshold is now 0.20 (precision 0.32, recall 0.63).
+- The demo is a static page (web/). The model is a 550 KB JSON file and the score is computed in JavaScript,
+  tests/test_demo.py checks it gives the same number as Python.
