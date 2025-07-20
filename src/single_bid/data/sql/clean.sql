@@ -13,14 +13,18 @@ COPY (
     )
     SELECT uid,
         trim(objet) AS objet,
-        codeCPV,
+        -- a code with a wrong division is a wrong code
+        CASE WHEN cpv_division IS NOT NULL THEN codeCPV END AS codeCPV,
         cpv_division,
         -- same procedure written in several ways
         replace(replace(procedure, '’', ''''), 'd offres', 'd''offres') AS procedure,
         type,
         nature,
         CASE WHEN dureeMois BETWEEN 1 AND 120 THEN dureeMois END AS dureeMois,
-        formePrix, typesPrix, techniques,
+        formePrix,
+        -- "A, B", "b, a" and "a, b, a" are the same thing
+        array_to_string(list_sort(list_distinct(string_split(lower(typesPrix), ', '))), ', ') AS typesPrix,
+        array_to_string(list_sort(list_distinct(string_split(lower(techniques), ', '))), ', ') AS techniques,
         acheteur_categorie, acheteur_departement_code, acheteur_population,
         -- under 1000 euros or over 100 millions it is most likely a typo
         CASE WHEN montant BETWEEN 1000 AND 1e8 THEN montant END AS montant,
