@@ -8,6 +8,9 @@ COPY (
     WHERE modification_id = 0
       AND datePublicationDonnees <= DATE '2025-05-31'
     -- there is one line per supplier, we keep one line per contract
-    QUALIFY row_number() OVER (PARTITION BY uid ORDER BY titulaire_id, montant) = 1
+    -- all the columns in the ORDER BY: with ties the line kept changed from one run to the other
+    QUALIFY row_number() OVER (PARTITION BY uid ORDER BY titulaire_id, montant, dateNotification,
+        objet, codeCPV, procedure, type, nature, dureeMois, formePrix, typesPrix, techniques,
+        acheteur_categorie, acheteur_departement_code, acheteur_population, offresRecues) = 1
     ORDER BY uid
 ) TO 'data/processed/frozen.parquet' (FORMAT parquet);
