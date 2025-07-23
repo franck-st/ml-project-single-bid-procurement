@@ -17,8 +17,9 @@ class TfIdf:
         df = Counter()
         for text in texts:
             df.update(set(tokenize(text)))
-        words = [w for w, c in df.most_common() if c >= self.min_df][: self.max_words]
-        words.sort()
+        # most frequent words, alphabetical order when the counts are equal
+        words = sorted((w for w in df if df[w] >= self.min_df), key=lambda w: (-df[w], w))
+        words = sorted(words[: self.max_words])
         self.vocab = {w: i for i, w in enumerate(words)}
         counts = np.array([df[w] for w in words])
         self.idf = np.log((1 + len(texts)) / (1 + counts)) + 1
