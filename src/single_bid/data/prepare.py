@@ -7,7 +7,7 @@ import duckdb
 SQL_DIR = Path(__file__).parent / "sql"
 OUT = Path("data/processed")
 
-STEPS = ["freeze", "clean", "split"]
+STEPS = ["freeze", "clean", "split", "checks"]
 
 
 def run():
