@@ -66,7 +66,7 @@ Everything that describes the supplier, subcontracting or a consortium stays out
 
 ## How I proceed
 
-I go one step at a time: the documents and the architecture first, then the data, the evaluation protocol, the amount model, the sector model, the map, the single-bid model, the demo, and finally the test set and version 1.0.
+I go one step at a time: the documents and the architecture first, then the data, the evaluation protocol, the amount model, the sector model, the map, the single-bid model, the demo, and finally the test set.
 
 If time remains, I will try an MLP, word2vec, EM or a kernel SVM. If I fall behind, I drop these options first, then I replace the web demo with a notebook.
 
@@ -93,8 +93,9 @@ README.md            overview, results, limits
 EXPERIMENTS.md       experiment log
 src/single_bid/ml/   algorithms written by hand
 src/single_bid/data/ download, SQL cleaning, split
+src/single_bid/export.py   model of the demo, in json
 tests/               gradients, parity, no leakage
-experiments/         one script per experiment, fixed seeds
+experiments/         one script per experiment, fixed seeds, run_all.py runs them all
 web/                 static demo
-docs/                brief, task analysis, data, architecture, maths, model card
+docs/                brief, task analysis, data notes, architecture, maths, model card
 ```

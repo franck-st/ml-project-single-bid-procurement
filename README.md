@@ -2,7 +2,7 @@
 
 Which public contracts are likely to receive only one bid?
 
-A data science project that brings together what I learned in L3 computer science (third year), using French public procurement open data. The learning algorithms are rewritten by hand,  then compared with scikit-learn.
+A data science project that brings together what I learned in L3 computer science (third year), using French public procurement open data. The learning algorithms are rewritten by hand,  then compared with scikit-learn. It is a training project, not a tool to rely on.
 
 Project period: June and July 2025.
 
@@ -15,19 +15,27 @@ Project period: June and July 2025.
 There is also a map of public purchases (PCA and k-means).
 
 
-## Status
+## Results
 
-Data pipeline, evaluation protocol, the three models, the map and the demo are done. Results on the validation set (January and February 2025):
+On the test set (March and April 2025), used once at the end:
 
 | task | naive | scikit-learn | my code |
 |---|---|---|---|
-| sector, accuracy | 0.374 | 0.784 | 0.780 |
-| amount, MAE on log10 | 0.546 | 0.440 | 0.437 |
-| single bid, average precision | 0.202 | 0.405 | 0.405 |
+| sector, accuracy | 0.390 | 0.785 | 0.786 |
+| amount, MAE on log10 | 0.545 | 0.426 | 0.422 |
+| single bid, average precision | 0.196 | 0.403 | 0.405 |
 
-The test set is kept for the very end.
+For the amount, my model uses feature maps that the scikit-learn one does not have. With the same features it gets 0.425.
+Validation scores, intervals and the other models are in the [experiment log](EXPERIMENTS.md).
 
-The single-bid score is weak: at the best threshold, only one alert out of three is right.
+## Limits
+
+- The single-bid score is weak: at the threshold, only one alert out of three is right. A single bid also proves nothing on its own.
+- The amount is an order of magnitude, typically wrong by a factor 2.6.
+- March and April 2025 are not complete, only what was published by 31 May 2025. Buyers who publish fast weigh more.
+- 17.7 % of the contracts have no bid count, I don't know if they look like the others.
+- The small sectors are badly predicted (macro F1 0.56).
+- French subjects only.
 
 ## Demo
 
@@ -52,19 +60,17 @@ You need [uv](https://docs.astral.sh/uv/).
 
 ```
 uv sync
-uv run python -m single_bid.data.download   # about 280 MB
-uv run python -m single_bid.data.prepare
+uv run python experiments/run_all.py   # downloads about 280 MB, then everything, about 20 minutes
 uv run pytest
-uv run python experiments/e02_baselines.py
-uv run python experiments/e03_amount.py
-uv run python experiments/e04_sector.py     # a few minutes
-uv run python experiments/e05_map.py
-uv run python experiments/e06_single_bid.py
-uv run python experiments/e07_export_demo.py   # writes web/model.json
 ```
+
+Each script of `experiments/` can also be run alone, after `uv run python -m single_bid.data.prepare`.
 
 To read:
 
 - the [project brief](docs/project-brief.md): scope, data, leakage rules and courses used;
 - the [task analysis](docs/task-analysis.md): inputs, outputs, metrics and baselines;
-- the [data notes](docs/data-notes.md)
+- the [data notes](docs/data-notes.md): cleaning rules and what I found;
+- the [maths notes](docs/maths.md): the gradients;
+- the [model card](docs/model-card.md) of the single-bid model;
+- the [experiment log](EXPERIMENTS.md).

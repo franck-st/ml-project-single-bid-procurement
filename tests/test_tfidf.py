@@ -17,3 +17,8 @@ def test_same_numbers_as_sklearn():
     ours = TfIdf(min_df=1).fit(TEXTS).transform(TEXTS)
     theirs = TfidfVectorizer(analyzer=tokenize).fit_transform(TEXTS)
     np.testing.assert_allclose(ours.toarray(), theirs.toarray())
+
+
+def test_ties_are_alphabetical():
+    tfidf = TfIdf(max_words=1).fit(["voirie toiture"] * 3)
+    assert list(tfidf.vocab) == ["toiture"]
