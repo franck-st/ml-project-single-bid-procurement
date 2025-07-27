@@ -32,6 +32,9 @@ The columns the models are allowed to see are listed in the [project brief](proj
 - Publication takes time: median 22 days, but 193 days for the slowest tenth (first half of 2024).
 - The population of the buyer is empty for 65.5 % of them.
 
+In the whole file, about 3 700 contracts have a notification date after 31 May 2025, which is impossible for rows published before.
+They fall outside the three sets, so I leave them.
+
 
 ## Personal data
 
