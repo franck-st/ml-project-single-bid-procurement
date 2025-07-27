@@ -154,3 +154,48 @@ Fixed in clean.sql (about 1 000 wrong CPV codes in training), then I ran 02, 03 
 - The tree loses a bit, the others hardly move. Best threshold is now 0.20 (precision 0.32, recall 0.63).
 - The demo is a static page (web/). The model is a 550 KB JSON file and the score is computed in JavaScript,
   tests/test_demo.py checks it gives the same number as Python.
+
+
+## 08 - test set (experiments/e08_test.py)
+
+Everything run again from the data with experiments/run_all.py (about 20 minutes), and the test set
+(March and April 2025) used for the first time. Nothing was changed after seeing it.
+
+Since entry 07, two fixes: with ties, the line kept for a contract changed from one run to the other,
+and so did the order of words with the same count. A few validation scores moved by some thousandths,
+the threshold went from 0.20 to 0.23, and k-means found other clusters (purity 0.462 and not 0.506,
+still with one big catch-all cluster of 82 751 contracts).
+
+Sector, 30 395 contracts, 96 % with a subject never seen:
+
+| model | accuracy | 95 % interval | macro F1 | new subjects only |
+|---|---|---|---|---|
+| naive | 0.390 | 0.384 - 0.396 | 0.012 | 0.388 |
+| scikit-learn | 0.785 | 0.780 - 0.790 | 0.563 | 0.782 |
+| perceptron | 0.782 | 0.777 - 0.787 | 0.563 | 0.778 |
+| softmax | 0.786 | 0.781 - 0.791 | 0.560 | 0.782 |
+| SVM | 0.776 | 0.772 - 0.782 | 0.523 | 0.773 |
+
+Amount, 29 745 contracts, MAE on log10:
+
+| model | MAE | 95 % interval | new subjects only |
+|---|---|---|---|
+| naive | 0.545 | 0.540 - 0.550 | 0.546 |
+| scikit-learn | 0.426 | 0.421 - 0.430 | 0.428 |
+| my ridge | 0.425 | 0.420 - 0.429 | 0.426 |
+| my ridge, feature maps | 0.422 | 0.417 - 0.425 | 0.423 |
+
+Single bid, 24 829 contracts, 19.6 % with one bid:
+
+| model | average precision | 95 % interval | new subjects only |
+|---|---|---|---|
+| naive | 0.196 | 0.192 - 0.200 | 0.193 |
+| naive Bayes | 0.360 | 0.349 - 0.373 | 0.344 |
+| decision tree | 0.335 | 0.322 - 0.345 | 0.320 |
+| scikit-learn | 0.403 | 0.392 - 0.416 | 0.386 |
+| my logistic regression | 0.405 | 0.393 - 0.417 | 0.389 |
+
+- Every model beats its naive baseline, and my gradient descent models are within one point of scikit-learn.
+- The scores are close to the validation ones, so I did not fit the validation set too much.
+- Threshold 0.23, chosen on validation: precision 0.33, recall 0.55. One alert out of three is right.
+- 0.42 on log10 means the amount is typically wrong by a factor 2.6. An order of magnitude, no more.
